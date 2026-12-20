@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
+<meta name="theme-color" content="#04060f">
+<link rel="canonical" href="https://jyqj8.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JY 小小星空">
+<meta property="og:title" content="JY 小小星空｜AI 歌曲・角色・故事">
+<meta property="og:description" content="在小小星空下，每首歌都是一個小宇宙。原創 AI 歌曲、角色與故事。">
+<meta property="og:url" content="https://jyqj8.github.io/">
+<meta property="og:image" content="https://jyqj8.github.io/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>JY 小小星空｜AI 歌曲・角色・故事</title>
+<meta name="description" content="JY 小小星空 — 在小小星空下，每首歌都是一個小宇宙。原創 AI 歌曲、角色與故事。Under a little starry sky, every song is a little universe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04060f; --bg2:#0a1024; --card:rgba(15,21,43,.78); --card2:rgba(22,30,58,.85);
+  --ink:#f4eedd; --muted:#aeb8d4; --gold:#e9b95c; --gold-soft:#f3d18a; --orange:#f09a45;
+  --line:rgba(233,185,92,.24); --line-soft:rgba(174,184,212,.16); --chip:rgba(255,255,255,.05);
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);
+  background:
+    radial-gradient(900px 520px at 82% -80px, rgba(243,209,138,.14), transparent 60%),
+    radial-gradient(1100px 700px at 12% 8%, rgba(64,86,160,.20), transparent 62%),
+    linear-gradient(180deg,#070c1e 0,var(--bg2) 560px,var(--bg) 1100px);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{position:fixed;top:34px;right:6vw;width:74px;height:74px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 36% 34%,#fff8e6,#f3d18a 58%,#d9a94e);
+  box-shadow:0 0 42px 10px rgba(243,209,138,.35),0 0 130px 44px rgba(243,209,138,.14);opacity:.92}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 68% 62%,rgba(160,116,44,.28) 0 9%,transparent 10%),
+             radial-gradient(circle at 42% 74%,rgba(160,116,44,.22) 0 6%,transparent 7%),
+             radial-gradient(circle at 58% 28%,rgba(160,116,44,.18) 0 5%,transparent 6%)}
+::selection{background:var(--gold);color:#1a1206}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{position:relative;z-index:4;max-width:1060px;margin:0 auto;padding:0 20px 80px}
+.langbar{display:flex;justify-content:flex-end;gap:6px;padding:18px 0 4px;flex-wrap:wrap}
+.langbar button{appearance:none;border:1px solid var(--line-soft);background:rgba(10,16,36,.6);color:var(--muted);
+  backdrop-filter:blur(8px);font:inherit;font-size:14px;font-weight:700;padding:8px 15px;min-height:38px;border-radius:999px;cursor:pointer;transition:.18s}
+.langbar button:hover{color:var(--gold-soft);border-color:var(--line)}
+.langbar button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#241806;border-color:transparent}
+.hero{text-align:center;padding:44px 12px 10px;position:relative}
+.hero::before,.hero::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(680px,86vw);height:1px;
+  background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hero::before{top:16px}.hero::after{bottom:-14px}
+.wave{display:flex;justify-content:center;align-items:center;gap:5px;height:44px;margin:0 auto 10px;opacity:.8}
+.wave i{display:block;width:4px;border-radius:3px;background:linear-gradient(180deg,var(--gold-soft),var(--orange));
+  box-shadow:0 0 10px rgba(233,185,92,.55);animation:wavePulse 2.8s ease-in-out infinite}
+.wave i:nth-child(3n){animation-delay:.5s}.wave i:nth-child(4n){animation-delay:1s}.wave i:nth-child(5n){animation-delay:1.4s}
+@keyframes wavePulse{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+.avatar{width:168px;height:168px;border-radius:50%;object-fit:cover;display:block;margin:8px auto 22px;
+  border:2px solid rgba(243,209,138,.75);
+  box-shadow:0 0 0 9px rgba(233,185,92,.07),0 0 64px rgba(233,185,92,.38),0 26px 50px rgba(0,0,0,.6)}
+h1{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-size:clamp(42px,7vw,66px);line-height:1.08;margin:0;font-weight:600;letter-spacing:.02em}
+h1 .brand{background:linear-gradient(180deg,#ffe9b8,var(--gold) 62%,#c98f2e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subname{font-family:"Noto Serif TC",serif;font-size:clamp(15px,2.4vw,19px);font-weight:600;color:var(--muted);margin:12px 0 0;letter-spacing:.18em;text-indent:.18em}
+.tagline{font-family:"Noto Serif TC",serif;font-size:clamp(21px,3.6vw,29px);font-weight:600;margin:26px auto 8px;max-width:640px;letter-spacing:.1em;color:#fdf6e3;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.bio{color:var(--muted);max-width:600px;margin:0 auto;font-size:16px}
+.langs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.langs span{background:var(--chip);border:1px solid var(--line-soft);border-radius:999px;padding:5px 15px;font-size:14px;font-weight:700;color:var(--gold-soft);backdrop-filter:blur(6px)}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px auto 0;max-width:860px}
+.platform{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line-soft);border-radius:14px;
+  padding:18px 10px 14px;box-shadow:var(--shadow);backdrop-filter:blur(10px);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.platform:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 26px 54px rgba(0,0,0,.65),0 0 26px rgba(233,185,92,.14)}
+.platform svg{width:26px;height:26px;fill:var(--gold)}
+.platform b{font-size:16px}
+.platform small{color:var(--muted);font-size:13px;word-break:break-all}
+section{margin-top:78px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 32px}
+.sec-head h2{font-family:"Noto Serif TC",serif;font-size:clamp(27px,4.6vw,38px);margin:0 0 10px;font-weight:900;letter-spacing:.06em}
+.sec-head h2::after{content:"";display:block;width:120px;height:1px;margin:16px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+.cards{display:grid;grid-template-columns:1fr;gap:24px;max-width:700px;margin:0 auto}
+[hidden]{display:none!important}
+.card{background:linear-gradient(180deg,var(--card2),rgba(10,15,34,.92));border:1px solid var(--line-soft);
+  border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;backdrop-filter:blur(10px);
+  transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.card .cover{display:block;position:relative;overflow:hidden;background:#000}
+.card .cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,6,15,.28),transparent 34%,transparent 58%,rgba(4,6,15,.72))}
+.card .cover img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:saturate(1.06) contrast(1.05);
+  transition:transform .6s ease}
+.card:hover .cover img{transform:scale(1.045)}
+.play{position:absolute;inset:0;display:grid;place-items:center;z-index:1;transition:background .2s}
+.play i{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(8,10,22,.55);border:1.5px solid rgba(243,209,138,.9);backdrop-filter:blur(4px);
+  box-shadow:0 0 30px rgba(233,185,92,.35);opacity:0;transform:scale(.86);transition:.22s}
+.play svg{width:22px;height:22px;fill:var(--gold-soft);margin-left:3px}
+.card .cover:hover .play,.card .cover:focus-visible .play{background:rgba(4,6,15,.3)}
+.card .cover:hover .play i,.card .cover:focus-visible .play i{opacity:1;transform:scale(1)}
+.card-body{padding:21px 23px 23px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .meta{font-size:12.5px;font-weight:900;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin:0}
+.card h3{font-family:"Noto Serif TC",serif;font-size:26px;margin:0;line-height:1.3;letter-spacing:.03em}
+.card .hook{color:var(--muted);margin:0;font-size:15.5px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:17px}
+.btn{text-decoration:none;font-weight:700;font-size:14.5px;border-radius:999px;padding:10px 17px;min-height:42px;
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-soft);background:rgba(255,255,255,.03);color:var(--ink);transition:.18s}
+.btn:hover{border-color:var(--gold);color:var(--gold-soft);box-shadow:0 0 18px rgba(233,185,92,.16)}
+.btn.primary{background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:transparent;color:#241806}
+.btn.primary:hover{color:#241806;filter:brightness(1.06)}
+.panel{position:relative;background:linear-gradient(180deg,var(--card2),rgba(10,15,34,.9));border:1px solid var(--line-soft);
+  border-radius:14px;box-shadow:var(--shadow);padding:38px clamp(22px,5vw,52px);text-align:center;backdrop-filter:blur(10px);overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(243,209,138,.65),transparent)}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:clamp(25px,4.2vw,34px);margin:0 0 12px;font-weight:900;letter-spacing:.06em}
+.panel p{color:var(--muted);max-width:620px;margin:0 auto}
+.panel .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.motifs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.motifs span{border:1px dashed rgba(233,185,92,.5);color:var(--gold-soft);border-radius:999px;padding:4px 15px;font-size:14px;font-weight:700;background:rgba(233,185,92,.05)}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:78px;line-height:1.95}
+footer .cat{width:54px;height:54px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 12px;
+  border:1.5px solid rgba(243,209,138,.7);box-shadow:0 0 26px rgba(233,185,92,.35)}
+@media (max-width:760px){
+  .platforms{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+  .avatar{width:140px;height:140px}
+  .moon{width:48px;height:48px;top:58px;right:18px;opacity:.8}
+  section{margin-top:56px}
+  .subname{letter-spacing:.12em;text-indent:.12em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<div class="wrap">
+  <nav class="langbar" aria-label="Language">
+    <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+  </nav>
+
+  <header class="hero">
+    <div class="wave" aria-hidden="true">
+      <i style="height:14px"></i><i style="height:26px"></i><i style="height:38px"></i><i style="height:22px"></i><i style="height:42px"></i><i style="height:30px"></i><i style="height:16px"></i><i style="height:34px"></i><i style="height:24px"></i><i style="height:40px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:12px"></i>
+    </div>
+    <img class="avatar" src="assets/avatar.jpg" alt="JY 的橘貓頭像：戴著耳機、閉眼聽歌的橘貓">
+    <h1>JY <span class="brand">小小星空</span></h1>
+    <p class="subname" data-i18n="brandSub">AI 歌曲・角色・故事</p>
+    <p class="tagline" data-i18n="tagline">在小小星空下，每首歌都是一個小宇宙。</p>
+    <p class="bio" data-i18n="bio">而家由音樂開始——原創 AI 歌曲、劇情 MV 同故事入面嘅人物，喺呢片星空慢慢長大。不定期持續更新。</p>
+    <div class="langs" aria-label="Languages">
+      <span>國語</span><span>English</span><span>한국어</span><span>日本語</span>
+    </div>
+    <div class="platforms">
+      <a class="platform" href="https://www.youtube.com/@JYMusicLab" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>
+        <b>YouTube</b><small>@JYMusicLab</small>
+      </a>
+      <a class="platform" href="https://www.instagram.com/jy8888887" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm7.9-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg>
+        <b>Instagram</b><small>@jy8888887</small>
+      </a>
+      <a class="platform" href="https://www.threads.com/@jy8888887" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 0C5.5 0 .1 5.4.1 12.1c0 6.7 5.4 12.1 12.1 12.1 6.7 0 12.1-5.4 12.1-12.1C24.3 5.4 18.9 0 12.2 0zm5.6 16.6c-.9 1.4-2.4 2.2-4.4 2.3-1.9.1-3.5-.5-4.5-1.7-.9-1.1-1.2-2.7-.9-4.7.3-2 1.2-3.6 2.6-4.5 1.2-.8 2.8-1 4.4-.6 1.9.5 3.1 1.8 3.4 3.7l.1.6-1.8.3-.1-.6c-.2-1.2-.9-2-2-2.3-1-.3-2.1-.1-2.9.4-1 .7-1.6 1.9-1.8 3.4-.2 1.5 0 2.7.7 3.5.7.8 1.8 1.2 3.1 1.1 1.3 0 2.3-.5 2.9-1.4.4-.7.6-1.6.4-2.5-.2-.8-.7-1.3-1.5-1.5-.7-.2-1.6 0-2.4.5l-.5.3-1-1.5.5-.3c1.3-.8 2.7-1 4-.7 1.5.4 2.6 1.5 2.9 3.1.3 1.5 0 3-.8 4.2z"/></svg>
+        <b>Threads</b><small>@jy8888887</small>
+      </a>
+      <a class="platform" href="https://caveduck.io/user/JY" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9c0 1.6.4 3.1 1.2 4.4L3 21l4.7-1.2A9 9 0 1 0 12 3zm-3.2 8.2a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zm6.4 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"/></svg>
+        <b>Caveduck</b><small data-i18n="caveduckSub">和角色聊天</small>
+      </a>
+    </div>
+  </header>
+
+  <section aria-labelledby="works-h">
+    <div class="sec-head">
+      <h2 id="works-h" data-i18n="worksH">一首歌，四種語言</h2>
+      <p data-i18n="worksP">《沒說完的話》國語版。同一個故事仲有英語、韓語、日語版——撳頁面頂嘅語言按鈕就可以切換。</p>
+    </div>
+    <div class="cards">
+      <article class="card" data-card-lang="zh">
+        <a class="cover" href="https://youtu.be/W89qdM9Fk9U" target="_blank" rel="noopener" aria-label="觀看《沒說完的話》國語劇情 MV">
+          <img src="assets/cover-zh.jpg" alt="《沒說完的話》封面：棒球場上，陽葵把奶茶遞給男主角">
+          <span class="play"><i><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></i></span>
+        </a>
+        <div class="card-body">
+          <p class="meta">國語 · 劇情 MV</p>
+          <h3>沒說完的話</h3>
+          <p class="hook">「奶茶是真的，喜歡你也是真的。」</p>
+          <div class="links">
+            <a class="btn primary" href="https://youtu.be/W89qdM9Fk9U" target="_blank" rel="noopener" data-i18n="watchMV">▶ 睇 MV</a>
+            <a class="btn" href="https://www.instagram.com/reel/DhCevEhueuI/" target="_blank" rel="noopener">Instagram Reel</a>
+            <a class="btn" href="https://caveduck.io/zh-hant/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener">和陽葵聊天</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-card-lang="en" hidden>
+        <a class="cover" href="https://youtu.be/_GIWTj_a-AI" target="_blank" rel="noopener" aria-label="Watch Unspoken Words, English drama MV">
+          <img src="assets/cover-en.jpg" alt="Unspoken Words cover: Himari and the male lead walking together at night">
+          <span class="play"><i><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></i></span>
+        </a>
+        <div class="card-body">
+          <p class="meta">English · R&amp;B Drama MV</p>
+          <h3>Unspoken Words</h3>
+          <p class="hook">“The milk tea was real. Loving him was real too.”</p>
+          <div class="links">
+            <a class="btn primary" href="https://youtu.be/_GIWTj_a-AI" target="_blank" rel="noopener" data-i18n="watchMV">▶ 睇 MV</a>
+            <a class="btn" href="https://www.instagram.com/reel/DhCYF9XJIs6/" target="_blank" rel="noopener">Instagram Reel</a>
+            <a class="btn" href="https://facebook.com/reel/2076220939709249/" target="_blank" rel="noopener">Facebook Reel</a>
+            <a class="btn" href="https://caveduck.io/en/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener">Chat with Himari</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-card-lang="ko" hidden>
+        <a class="cover" href="https://youtu.be/rXCnnQ57cnw" target="_blank" rel="noopener" aria-label="못다 한 말 한국어 드라마 MV 보기">
+          <img src="assets/cover-ko.jpg" alt="못다 한 말 커버: 밤길을 함께 걷는 히마리와 남자 주인공">
+          <span class="play"><i><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></i></span>
+        </a>
+        <div class="card-body">
+          <p class="meta">한국어 · 드라마 MV</p>
+          <h3>못다 한 말</h3>
+          <p class="hook">「밀크티는 진짜였어, 널 좋아하게 된 것도 진짜였어」</p>
+          <div class="links">
+            <a class="btn primary" href="https://youtu.be/rXCnnQ57cnw" target="_blank" rel="noopener" data-i18n="watchMV">▶ 睇 MV</a>
+            <a class="btn" href="https://youtube.com/shorts/BJy8C5I5sxo" target="_blank" rel="noopener">Shorts</a>
+            <a class="btn" href="https://www.instagram.com/reel/DhF7cKYPCGp/" target="_blank" rel="noopener">Instagram Reel</a>
+            <a class="btn" href="https://facebook.com/reel/1029656029664069/" target="_blank" rel="noopener">Facebook Reel</a>
+            <a class="btn" href="https://caveduck.io/ko/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener">히마리와 대화하기</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-card-lang="ja" hidden>
+        <a class="cover" href="https://youtu.be/WwDuLEp2wis" target="_blank" rel="noopener" aria-label="言えなかった言葉 日本語ドラマ MV を見る">
+          <img src="assets/cover-ja.jpg" alt="言えなかった言葉 カバー：雨の窓辺でミルクティーを前に座る陽葵">
+          <span class="play"><i><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg></i></span>
+        </a>
+        <div class="card-body">
+          <p class="meta">日本語 · ドラマ MV</p>
+          <h3>言えなかった言葉</h3>
+          <p class="hook">「ミルクティーは本物、好きになったのも本物」</p>
+          <div class="links">
+            <a class="btn primary" href="https://youtu.be/WwDuLEp2wis" target="_blank" rel="noopener" data-i18n="watchMV">▶ 睇 MV</a>
+            <a class="btn" href="https://youtube.com/shorts/KuzKcdnF0Dw" target="_blank" rel="noopener">Shorts</a>
+            <a class="btn" href="https://www.instagram.com/reel/DhHl7NiurdC/" target="_blank" rel="noopener">Instagram Reel</a>
+            <a class="btn" href="https://facebook.com/reel/1695223411957512/" target="_blank" rel="noopener">Facebook Reel</a>
+            <a class="btn" href="https://caveduck.io/ja/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener">陽葵と話す</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="himari-h">
+    <div class="panel">
+      <h2 id="himari-h" data-i18n="himariH">認識陽葵 Himari</h2>
+      <p data-i18n="himariP">佢係呢首歌嘅女主角——雙辮子、啦啦隊，成日拎住兩杯奶茶。聽完首歌，可以去同佢傾下偈，用你嘅語言。</p>
+      <div class="motifs" aria-hidden="true">
+        <span data-i18n="motif1">🧋 兩杯奶茶</span>
+        <span data-i18n="motif2">⚾ 棒球場</span>
+        <span data-i18n="motif3">🍓 草莓蛋糕</span>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://caveduck.io/zh-hant/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener" data-himari-lang="zh">和陽葵聊天</a>
+        <a class="btn primary" href="https://caveduck.io/en/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener" data-himari-lang="en" hidden>Chat with Himari</a>
+        <a class="btn primary" href="https://caveduck.io/ko/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener" data-himari-lang="ko" hidden>히마리와 대화하기</a>
+        <a class="btn primary" href="https://caveduck.io/ja/share/characters/d2f3404d-7980-42e7-b720-887d09a64f64?rc=PGp3pbsMz9&amp;_share_hash=" target="_blank" rel="noopener" data-himari-lang="ja" hidden>陽葵と話す</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-h">
+    <div class="panel">
+      <h2 id="about-h" data-i18n="aboutH">關於小小星空</h2>
+      <p data-i18n="aboutP">JY 小小星空而家以音樂為主：寫歌、拍劇情 MV，再俾故事入面嘅人行出嚟同你傾偈。呢片星空會慢慢長大，將來仲可能有短劇、遊戲同更多小世界——新作不定期持續更新。</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.youtube.com/@JYMusicLab" target="_blank" rel="noopener" data-i18n="subscribe">訂閱 YouTube 頻道</a>
+        <a class="btn" href="https://caveduck.io/user/JY" target="_blank" rel="noopener" data-i18n="allChars">睇晒所有角色</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img class="cat" src="assets/avatar.jpg" alt="">
+    <div>JY 小小星空</div>
+    <div data-i18n="footer">AI 歌曲・角色・故事｜在小小星空下，每首歌都是一個小宇宙 🎧</div>
+    <div>Drama MV co-created by JY × Muse</div>
+  </footer>
+</div>
+
+<script>
+var I18N = {
+  zh: {
+    brandSub: "AI 歌曲・角色・故事",
+    tagline: "在小小星空下，每首歌都是一個小宇宙。",
+    bio: "而家由音樂開始——原創 AI 歌曲、劇情 MV 同故事入面嘅人物，喺呢片星空慢慢長大。不定期持續更新。",
+    caveduckSub: "和角色聊天",
+    worksH: "一首歌，四種語言",
+    worksP: "《沒說完的話》國語版。同一個故事仲有英語、韓語、日語版——撳頁面頂嘅語言按鈕就可以切換。",
+    watchMV: "▶ 睇 MV",
+    himariH: "認識陽葵 Himari",
+    himariP: "佢係呢首歌嘅女主角——雙辮子、啦啦隊，成日拎住兩杯奶茶。聽完首歌，可以去同佢傾下偈，用你嘅語言。",
+    motif1: "🧋 兩杯奶茶", motif2: "⚾ 棒球場", motif3: "🍓 草莓蛋糕",
+    aboutH: "關於小小星空",
+    aboutP: "JY 小小星空而家以音樂為主：寫歌、拍劇情 MV，再俾故事入面嘅人行出嚟同你傾偈。呢片星空會慢慢長大，將來仲可能有短劇、遊戲同更多小世界——新作不定期持續更新。",
+    subscribe: "訂閱 YouTube 頻道", allChars: "睇晒所有角色",
+    footer: "AI 歌曲・角色・故事｜在小小星空下，每首歌都是一個小宇宙 🎧"
+  },
+  en: {
+    brandSub: "AI songs · Characters · Stories",
+    tagline: "Under a little starry sky, every song is a little universe.",
+    bio: "It begins with music — original AI songs, drama MVs and the people inside the stories, growing under this little starry sky. New songs all the time.",
+    caveduckSub: "Chat with characters",
+    worksH: "One song, four languages",
+    worksP: "“Unspoken Words” — the English version. The same story also exists in Mandarin, Korean and Japanese; use the language buttons at the top to switch.",
+    watchMV: "▶ Watch MV",
+    himariH: "Meet Himari",
+    himariP: "She is the heroine of this song — twin braids, cheerleader, always carrying two milk teas. After the song, go and talk with her, in your language.",
+    motif1: "🧋 Two milk teas", motif2: "⚾ The baseball field", motif3: "🍓 Strawberry cake",
+    aboutH: "About the Little Starry Sky",
+    aboutP: "JY's Little Starry Sky begins with music: writing songs, filming drama MVs, then letting the people in the story step out and talk with you. This sky will keep growing — one day there may be short dramas, games and more little worlds. New works all the time.",
+    subscribe: "Subscribe on YouTube", allChars: "See all characters",
+    footer: "AI songs · Characters · Stories | Every song is a little universe 🎧"
+  },
+  ko: {
+    brandSub: "AI 노래 · 캐릭터 · 이야기",
+    tagline: "작은 별하늘 아래, 모든 노래는 하나의 작은 우주예요.",
+    bio: "지금은 음악에서 시작해요 — 오리지널 AI 노래와 드라마 MV, 이야기 속 인물들이 이 작은 별하늘 아래에서 자라납니다. 새 노래가 계속 올라와요.",
+    caveduckSub: "캐릭터와 대화하기",
+    worksH: "한 곡, 네 가지 언어",
+    worksP: "「못다 한 말」 한국어 버전이에요. 같은 이야기가 중국어, 영어, 일본어로도 있어요. 위쪽 언어 버튼으로 바꿔 보세요.",
+    watchMV: "▶ MV 보기",
+    himariH: "히마리를 만나보세요",
+    himariP: "이 노래의 여주인공이에요 — 양갈래 머리에 치어리더, 늘 밀크티 두 잔을 들고 있어요. 노래를 듣고 나서, 당신의 언어로 그녀와 이야기해 보세요.",
+    motif1: "🧋 밀크티 두 잔", motif2: "⚾ 야구장", motif3: "🍓 딸기 케이크",
+    aboutH: "작은 별하늘 소개",
+    aboutP: "JY의 작은 별하늘은 음악에서 시작합니다. 노래를 쓰고, 드라마 MV를 찍고, 이야기 속 인물이 걸어 나와 당신과 이야기하게 해요. 이 하늘은 천천히 자라나, 언젠가 짧은 드라마와 게임, 더 많은 작은 세계도 품을 거예요.",
+    subscribe: "YouTube 구독하기", allChars: "모든 캐릭터 보기",
+    footer: "AI 노래 · 캐릭터 · 이야기 | 모든 노래는 하나의 작은 우주예요 🎧"
+  },
+  ja: {
+    brandSub: "AI ソング・キャラクター・物語",
+    tagline: "小さな星空の下で、すべての歌は小さな宇宙。",
+    bio: "今は音楽から——オリジナル AI ソング、ドラマ MV、そして物語の中の人たちが、この小さな星空の下で育っていきます。新曲は不定期に更新中。",
+    caveduckSub: "キャラクターと話す",
+    worksH: "一つの歌、四つの言語",
+    worksP: "「言えなかった言葉」日本語版です。同じ物語の中国語・英語・韓国語版もあります。上の言語ボタンで切り替えられます。",
+    watchMV: "▶ MV を見る",
+    himariH: "陽葵に会いにいく",
+    himariP: "この歌のヒロイン——三つ編みツインのチアリーダー、いつもミルクティーを二つ持っています。歌を聴いたら、あなたの言語で彼女と話してみてください。",
+    motif1: "🧋 ミルクティー二つ", motif2: "⚾ 野球場", motif3: "🍓 いちごのケーキ",
+    aboutH: "小さな星空について",
+    aboutP: "JY の小さな星空は、音楽から始まります。歌を書き、ドラマ MV を撮り、物語の中の人が歩み出てあなたと話せるように。この星空はゆっくり育ち、いつか短編ドラマやゲーム、もっとたくさんの小さな世界も生まれるかもしれません。",
+    subscribe: "YouTube を登録する", allChars: "キャラクター一覧",
+    footer: "AI ソング・キャラクター・物語｜すべての歌は小さな宇宙 🎧"
+  }
+};
+var HTML_LANG = { zh: "zh-Hant", en: "en", ko: "ko", ja: "ja" };
+function setLang(lang) {
+  var dict = I18N[lang] || I18N.zh;
+  document.documentElement.lang = HTML_LANG[lang] || "zh-Hant";
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var key = el.getAttribute("data-i18n");
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll(".langbar button").forEach(function (btn) {
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+  });
+  document.querySelectorAll("[data-card-lang]").forEach(function (el) {
+    el.hidden = el.getAttribute("data-card-lang") !== lang;
+  });
+  document.querySelectorAll("[data-himari-lang]").forEach(function (el) {
+    el.hidden = el.getAttribute("data-himari-lang") !== lang;
+  });
+}
+document.querySelectorAll(".langbar button").forEach(function (btn) {
+  btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang")); });
+});
+
+(function () {
+  var canvas = document.getElementById("stars");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stars = [], meteors = [], W = 0, H = 0, raf = null;
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.round(Math.min(260, Math.max(110, W * H / 9000)));
+    stars = [];
+    for (var i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() * 1.35 + 0.35,
+        base: Math.random() * 0.55 + 0.3,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.9 + 0.35,
+        warm: Math.random() < 0.22
+      });
+    }
+    if (reduced) draw(0);
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var a = reduced ? st.base : st.base * (0.68 + 0.32 * Math.sin(st.phase + t * 0.001 * st.speed));
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = st.warm ? "rgba(243,209,138," + a + ")" : "rgba(226,234,255," + a + ")";
+      if (st.r > 1.25) { ctx.shadowColor = "rgba(220,230,255,.9)"; ctx.shadowBlur = 7; } else { ctx.shadowBlur = 0; }
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    if (!reduced && Math.random() < 0.0035 && meteors.length < 1) {
+      meteors.push({ x: W * (0.35 + Math.random() * 0.6), y: H * Math.random() * 0.32, life: 0 });
+    }
+    meteors = meteors.filter(function (m) { return m.life < 55; });
+    meteors.forEach(function (m) {
+      m.life++; m.x -= 7.5; m.y += 3.4;
+      var fade = Math.sin((m.life / 55) * Math.PI);
+      var grad = ctx.createLinearGradient(m.x, m.y, m.x + 110, m.y - 50);
+      grad.addColorStop(0, "rgba(255,244,214," + (0.85 * fade) + ")");
+      grad.addColorStop(1, "rgba(255,244,214,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.8; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x + 110, m.y - 50); ctx.stroke();
+    });
+  }
+  function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+  resize();
+  window.addEventListener("resize", resize);
+  if (!reduced) raf = requestAnimationFrame(loop);
+  document.addEventListener("visibilitychange", function () {
+    if (reduced) return;
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+    else if (!raf) raf = requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
